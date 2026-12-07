@@ -19,5 +19,7 @@
 
         <!-- One line per entity -->
         <mapping class="com.gestionevenements.model.Event"/>
+        <mapping class="com.gestionevenements.model.User"/>
+        <mapping class="com.gestionevenements.model.Booking"/>
     </session-factory>
 </hibernate-configuration>

@@ -1,0 +1,14 @@
+<%@ page pageEncoding="UTF-8" %>
+<nav>
+    <a href="${pageContext.request.contextPath}/events">Événements</a>
+    <a href="${pageContext.request.contextPath}/ajouter-evenement">Ajouter un événement</a>
+    <c:choose>
+        <c:when test="${empty sessionScope.userId}">
+            <a href="${pageContext.request.contextPath}/connexion">Connexion</a>
+        </c:when>
+        <c:otherwise>
+            <a href="${pageContext.request.contextPath}/mes-inscriptions">Mes inscriptions</a>
+            <form method="post" action="${pageContext.request.contextPath}/logout"><button>Déconnexion</button></form>
+        </c:otherwise>
+    </c:choose>
+</nav>

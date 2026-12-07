@@ -1,4 +1,5 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -8,25 +9,19 @@
 </head>
 <body>
 
-    <nav>
-        <a href="evenement.jsp">Événements</a>
-        <a href="ajouter-evenement.jsp">Ajouter un événement</a>
-        <a href="connexion.jsp">Connexion</a>
-    </nav>
+    <%@ include file="navigation.jspf" %>
 
     <main>
         <h1>Ajouter un événement</h1>
+        <c:if test="${not empty message}"><p><c:out value="${message}"/></p></c:if>
 
         <form action="${pageContext.request.contextPath}/ajouter-evenement" method="post">
 
             <label for="nom">Nom de l'événement</label>
             <input type="text" id="nom" name="nom" required>
 
-            <label for="description">Description</label>
-            <textarea id="description" name="description" rows="4" required></textarea>
-
-            <label for="date">Date et heure</label>
-            <input type="datetime-local" id="date" name="date" required>
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" required>
 
             <label for="lieu">Lieu</label>
             <input type="text" id="lieu" name="lieu" required>

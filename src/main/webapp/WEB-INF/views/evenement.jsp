@@ -11,10 +11,7 @@
 </head>
 <body>
 
-    <nav>
-        <a href="${pageContext.request.contextPath}/events">Événements</a>
-        <a href="${pageContext.request.contextPath}/connexion">Connexion</a>
-    </nav>
+    <%@ include file="navigation.jspf" %>
 
     <h1>Liste des événements</h1>
     <p>Consultez les événements disponibles et inscrivez-vous.</p>
@@ -36,7 +33,7 @@
                         <p>Date : <fmt:formatDate value="${parsedDate}" pattern="d MMMM yyyy"/></p>
                         <p>Lieu : <c:out value="${event.location}"/></p>
                         <p>Capacité : ${event.capacity}</p>
-                        <form action="${pageContext.request.contextPath}/inscription" method="get">
+                        <form action="${pageContext.request.contextPath}/inscription" method="post">
                             <input type="hidden" name="eventId" value="${event.id}">
                             <button type="submit">S'inscrire</button>
                         </form>

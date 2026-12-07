@@ -1,4 +1,5 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -8,13 +9,10 @@
 </head>
 <body>
 
-    <nav>
-        <a href="evenement.jsp">Événements</a>
-        <a href="mes-inscriptions.jsp">Mes inscriptions</a>
-        <a href="connexion.jsp">Connexion</a>
-    </nav>
+    <%@ include file="navigation.jspf" %>
 
     <h1>Mes inscriptions</h1>
+        <c:if test="${not empty message}"><p><c:out value="${message}"/></p></c:if>
     <p>Voici les événements auxquels vous êtes inscrit.</p>
 
     <table>
@@ -25,24 +23,20 @@
             <th>Action</th>
         </tr>
 
-        <tr>
-            <td>Nvidia Conference</td>
-            <td>20/11/2026</td>
-            <td>Salle A1</td>
-            <td>
-                <button type="button">Annuler</button>
-            </td>
-        </tr>
-
-        <tr>
-            <td>Introduction to Rust</td>
-            <td>25/11/2026</td>
-            <td>Amphithéâtre</td>
-            <td>
-                <button type="button">Annuler</button>
-            </td>
-        </tr>
+        <c:forEach var="event" items="${events}">
+            <tr>
+                <td><c:out value="${event.title}"/></td>
+                <td>${event.date}</td>
+                <td><c:out value="${event.location}"/></td>
+                <td>
+                    <form method="post" action="${pageContext.request.contextPath}/annuler">
+                        <input type="hidden" name="eventId" value="${event.id}">
+                        <button type="submit">Annuler</button>
+                    </form>
+                </td>
+            </tr>
+        </c:forEach>
     </table>
-
+    <c:if test="${empty events}"><p>Aucune inscription.</p></c:if>
 </body>
 </html>
