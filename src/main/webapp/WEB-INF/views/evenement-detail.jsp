@@ -25,6 +25,14 @@
             <input type="hidden" name="eventId" value="${event.id}">
             <button type="submit">S'inscrire</button>
         </form>
+        <c:if test="${sessionScope.role == 'ADMIN'}">
+            <a href="${pageContext.request.contextPath}/modifier-evenement?id=${event.id}">Modifier</a>
+            <form action="${pageContext.request.contextPath}/supprimer-evenement" method="post"
+                  onsubmit="return confirm('Supprimer cet événement et toutes ses inscriptions ?');">
+                <input type="hidden" name="id" value="${event.id}">
+                <button type="submit">Supprimer</button>
+            </form>
+        </c:if>
     </div>
 
     <p><a href="${pageContext.request.contextPath}/events">Retour aux événements</a></p>

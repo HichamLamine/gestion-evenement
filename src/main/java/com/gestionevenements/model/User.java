@@ -1,5 +1,7 @@
 package com.gestionevenements.model;
 
+import org.hibernate.annotations.ColumnDefault;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -18,6 +20,11 @@ public class User {
 
     @Column(nullable = false)
     private String passwordHash;
+
+    // "ADMIN" or "PARTICIPANT". New accounts are always PARTICIPANT.
+    @Column(nullable = false, length = 20)
+    @ColumnDefault("'PARTICIPANT'")
+    private String role = "PARTICIPANT";
 
     public User() {
     }
@@ -54,5 +61,13 @@ public class User {
 
     public void setPasswordHash(String passwordHash) {
         this.passwordHash = passwordHash;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
     }
 }

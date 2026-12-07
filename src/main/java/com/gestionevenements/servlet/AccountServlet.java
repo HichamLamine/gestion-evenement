@@ -47,6 +47,7 @@ public class AccountServlet extends HttpServlet {
                 User user = users.findByEmail(email);
                 if (user != null && Passwords.matches(password, user.getPasswordHash())) {
                     req.getSession().setAttribute("userId", user.getId());
+                    req.getSession().setAttribute("role", user.getRole());
                     req.changeSessionId();
                     res.sendRedirect(req.getContextPath() + "/events");
                     return;

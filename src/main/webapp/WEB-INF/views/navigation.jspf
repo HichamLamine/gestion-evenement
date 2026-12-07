@@ -1,7 +1,9 @@
 <%@ page pageEncoding="UTF-8" %>
 <nav>
     <a href="${pageContext.request.contextPath}/events">Événements</a>
-    <a href="${pageContext.request.contextPath}/ajouter-evenement">Ajouter un événement</a>
+    <c:if test="${sessionScope.role == 'ADMIN'}">
+        <a href="${pageContext.request.contextPath}/ajouter-evenement">Ajouter un événement</a>
+    </c:if>
     <c:choose>
         <c:when test="${empty sessionScope.userId}">
             <a href="${pageContext.request.contextPath}/connexion">Connexion</a>
